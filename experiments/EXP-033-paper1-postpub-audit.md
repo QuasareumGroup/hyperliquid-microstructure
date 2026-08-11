@@ -296,12 +296,25 @@ mechanically and checked:
   quantity returned one true positive (**j**, now fixed) and one coincidence
   (351,648 = 2 × 175,824, the p0–50 bucket being exactly half the sample).
 
-**Ten errors total, nine of them one bug.** Items (a), (e), (f), (g), (i) and (j)
-are all the 2026-07-27 double count surviving in places the correction did not
-reach; (b) and (c) are abstract/body slips about which quantile is being
-described; (d) and (h) are undisclosed or misstated sensitivities. **No headline
-and no conclusion changes.** The arithmetic that produced 2.86× was right all
-along.
+**Ten errors, three causes** — counted from the list, not asserted:
+
+| cause | count | items |
+|---|---|---|
+| the 2026-07-27 double count surviving where the fix did not reach | **6** | (a), (e), (f), (g), (i), (j) |
+| describing the wrong quantile, or a median as if it were a mean | **2** | (b), (c) |
+| a sensitivity stated with the wrong value | **2** | (h), and the 2% rule-agreement bound (#13) |
+
+Plus one **disclosure** that is not an error: (d), the two previously unstated
+sensitivities. Eleven content changes in total, of which ten are corrections.
+
+*An earlier version of this line said "nine of them one bug", which contradicted
+the enumeration directly beneath it — six items are the double count, not nine.
+The claim was written as a rounded impression of "almost all of them" instead of
+being counted. Guardrail (2) again, and the reason this table replaces the
+sentence: a table cannot disagree with itself.*
+
+**No headline and no conclusion changes.** The arithmetic that produced 2.86× was
+right all along.
 
 ### Compiled and verified in the PDF, not just the source
 

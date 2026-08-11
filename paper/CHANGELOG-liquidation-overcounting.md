@@ -53,14 +53,36 @@ under review is a copy.** Recorded as such in the estate's method notes.
 | 11 | Cluster-bootstrap sensitivity: **"widens p50/p90 by 24–45% and leaves the tail unchanged" → widens by 29% and 18%, and *narrows* the tail (p99 12%, p99.9 36%)**, with the narrowing named as an artefact of cluster count | §limitations |
 | 12 | Figure 1(b) caption: **"a typical liquidation is two fills" → one fill**, maximum 2,388 | Fig. 1 |
 | 13 | Second-pass fill count **2,010,314 → 1,005,157** in three places: §two-passes, the caption of Table 3, and the data-availability statement (the committed file has 1,005,157 rows) | §count, Table 3, data availability |
+| 14 | **Title changed** — subtitle "evidence from a complete on-chain derivatives ledger" → "a reconstruction unit that has not been priced" | title |
+
+### On the title change
+
+The word "ledger" appeared nowhere in the paper except its own title, and
+"complete on-chain derivatives ledger" described the data source where the
+contribution is the counting unit. The new subtitle uses the paper's own thesis
+sentence from Section 1: *the reconstruction is a researcher degree of freedom
+that has not been priced*. The first half of the title is unchanged, so the work
+remains findable under a near-identical string.
+
+The magnitude was deliberately kept **out** of the title. The factor is
+cascade-weighted — 2.59 as the median of daily ratios, 3.17 excluding BTC — and a
+complete census could move it by tenths. A title carrying that number would date
+faster than the finding it names.
 
 **Items 1, 2 and 7 were already correct in the repository from 2026-07-27**; they
-appear here because the *posted* file predates them. **Items 3 to 5 and 8 to 13
-are new corrections** found by a post-publication audit
+appear here because the *posted* file predates them. **Items 3 to 5 and 8 to 13 are the new corrections** found by a
+post-publication audit
 (`experiments/EXP-033-paper1-postpub-audit.md`, pre-registered and pushed before
-computing). **Item 6 is not a correction** — it discloses two sensitivities that
-move the factor further than its resampling interval does and were previously
-unstated.
+computing). **Items 6 and 14 are not corrections** — item 6 discloses two
+sensitivities that move the factor further than its resampling interval does and
+were previously unstated; item 14 is a change of title. Of the fourteen entries: **nine are corrections** (3–5, 8–13), three (1, 2, 7)
+were already right in the repository and appear only because the posted file
+predates them, one is the disclosure and one the retitle.
+
+Those nine entries cover **ten distinct errors** — item 8 carries two, the
+doubled fills count in the caption and the six inflation factors below it. The
+audit counts errors, this log counts edits; both numbers are right and they are
+not the same number.
 
 **Nine of the twelve corrections are one bug.** Items 3, 8, 10, 12 and 13 are all
 the 2026-07-27 double count surviving in places the original fix did not reach: a

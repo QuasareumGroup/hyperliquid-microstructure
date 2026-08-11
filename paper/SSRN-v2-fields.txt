@@ -1,0 +1,84 @@
+SSRN 7189219 — champs de la version 2, prêts à copier
+Préparé le 2026-08-11. Chaque nombre recalculé depuis exp024_episodes.csv.gz
+dans la session, jamais recopié du papier.
+
+PDF à uploader :
+  /Users/monproweb/hyperliquid-microstructure/paper/liquidation-overcounting.pdf
+  119 342 octets · 14 pages · sha256 4983f9048766ea8d… · commit à venir
+
+════════════════════════════════════════════════════════════════════════
+TITRE — remplacer
+════════════════════════════════════════════════════════════════════════
+
+ACTUEL (95 car.) :
+Counting Fills Misrepresents Liquidations: Evidence from a Complete On-Chain Derivatives Ledger
+
+NOUVEAU (89 car.) :
+Counting Fills Misrepresents Liquidations: A Reconstruction Unit That Has Not Been Priced
+
+Le titre du PDF a été mis au même libellé et le PDF recompilé — sinon on recrée
+exactement l'écart page-vs-fichier qui a causé tout ceci.
+
+Raison : « Ledger » n'apparaît nulle part dans le papier sauf dans le titre, et
+« Complete On-Chain Derivatives Ledger » décrit la source alors que la
+contribution est l'unité de comptage. Le nouveau sous-titre reprend la
+phrase-thèse du papier, §1 : « the reconstruction is a researcher degree of
+freedom that has not been priced ». La première moitié est inchangée, donc le
+titre reste reconnaissable et reste indexé sous une forme proche.
+
+Pas de magnitude dans le titre : le facteur est cascade-pondéré (2,59 en médiane
+journalière, 3,17 sans BTC) et le papier dit qu'un recensement complet pourrait
+le déplacer de quelques dixièmes.
+
+════════════════════════════════════════════════════════════════════════
+ABSTRACT — remplacer intégralement
+════════════════════════════════════════════════════════════════════════
+
+Forced liquidations in cryptocurrency derivatives are almost always counted from exchange-published event feeds, in which one economic liquidation appears as several records. We quantify the resulting distortion on Hyperliquid, an on-chain perpetual-futures venue whose node-fills archive is complete and attributed to the liquidated account — a combination no centralised venue publishes. On a fixed-hour stratified sample of 351,648 liquidation episodes reconstructed from 1,005,157 fills over one year, counting fills rather than episodes inflates the event count by a factor of 2.86 (day-resampled 95% CI [2.72, 3.00]). The inflation is not a constant, and it is not a multiplier: below the 90th percentile a liquidation is a single fill and is counted exactly right, while in the top percentile the median is 36 fills. The bias is therefore not spread across the distribution — it is concentrated in the top decile, which generates 53.2% of all fills, and in the top percentile alone, which generates 23.1%. The factor is also cascade-weighted: the median of the 365 daily ratios is 2.59 against the pooled 2.86, and removing BTC — 23.1% of all fills — raises it to 3.17, because the remaining instruments fragment more. We also characterise the episode-size distribution and report a negative result: the tail is unambiguously heavy — an exponential is rejected decisively — and it is not a power law, but it cannot be named beyond that. Lognormal and Weibull specifications both dominate a Pareto fit at every estimable threshold across nearly three orders of magnitude of cut-off, yet which of the two wins reverses with the threshold, so any named family would report the analyst's cut-off. Finally, the bias already documented in the literature runs the other way: rate-limited centralised-exchange feeds undercount, publishing per-second maxima rather than samples, while fill-level on-chain records overcount. Pooling the two sources combines a downward-biased count with an upward-biased one, and they do not cancel. All data, code and pre-registrations are public.
+
+════════════════════════════════════════════════════════════════════════
+CE QUI CHANGE, PHRASE PAR PHRASE
+════════════════════════════════════════════════════════════════════════
+
+  351,540 épisodes        ->  351,648
+  2,010,042 fills         ->  1,005,157        (double comptage : chaque trade
+                                                de liquidation est enregistré
+                                                deux fois, une fois par côté)
+  facteur 5.72            ->  2.86
+  CI [5.47, 5.99]         ->  [2.72, 3.00]
+  « médiane de 2 fills    ->  « sous le 90e percentile une liquidation est un
+    sous la taille           SEUL fill, comptée exactement juste ; dans le top
+    médiane »                percentile la médiane est 36 »
+  « médiane de 72 dans    ->  36
+    le top percentile »
+  « the top 1% generate   ->  « le top DÉCILE génère 53,2 %, le top percentile
+    23.1% »                  seul 23,1 % »   (l'ancien texte attribuait au
+                             décile le chiffre du percentile)
+  (rien)                  ->  phrase neuve : le facteur est cascade-pondéré,
+                              médiane des 365 ratios journaliers 2,59 contre
+                              2,86 en pooled, et retirer BTC (23,1 % des fills)
+                              l'AUGMENTE à 3,17
+
+Le reste de l'abstract est inchangé : le résultat négatif sur la queue, le
+renversement lognormale/Weibull, et le biais inverse de la littérature.
+
+════════════════════════════════════════════════════════════════════════
+MOTS-CLÉS ET JEL — inchangés
+════════════════════════════════════════════════════════════════════════
+
+Ne pas toucher : rien dans les corrections ne les concerne.
+
+════════════════════════════════════════════════════════════════════════
+ORDRE
+════════════════════════════════════════════════════════════════════════
+
+1. Uploader le PDF (vérifier 14 pages et 119 342 octets avant validation).
+2. Remplacer le titre et l'abstract.
+3. Joindre ou pointer paper/CHANGELOG-liquidation-overcounting.md — 13 entrées
+   datées, dont les dix corrections et la divulgation ajoutée.
+4. Attendre que la page publique affiche 2,86× et le nouveau titre. VÉRIFIER,
+   pas supposer.
+5. Seulement ensuite : annoncer. notes/announce-paper1.md est bloqué par un
+   bandeau jusque-là.
+
+Le dépôt est une action de Thomas. Ce fichier prépare, il ne dépose pas.
