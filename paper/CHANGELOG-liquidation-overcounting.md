@@ -54,6 +54,7 @@ under review is a copy.** Recorded as such in the estate's method notes.
 | 12 | Figure 1(b) caption: **"a typical liquidation is two fills" → one fill**, maximum 2,388 | Fig. 1 |
 | 13 | Second-pass fill count **2,010,314 → 1,005,157** in three places: §two-passes, the caption of Table 3, and the data-availability statement (the committed file has 1,005,157 rows) | §count, Table 3, data availability |
 | 14 | **Title changed** — subtitle "evidence from a complete on-chain derivatives ledger" → "a reconstruction unit that has not been priced" | title |
+| 15 | Rule count corrected in two places: "we count under six" → **five**, and "the six units span 1.87× to 1.92×" → "the five reconstruction rules span…", with the table's sixth row named as the fill-count denominator (1.00× by construction). The span and the 2.7% amplitude were already right | §unit |
 
 ### On the title change
 
@@ -75,21 +76,22 @@ post-publication audit
 (`experiments/EXP-033-paper1-postpub-audit.md`, pre-registered and pushed before
 computing). **Items 6 and 14 are not corrections** — item 6 discloses two
 sensitivities that move the factor further than its resampling interval does and
-were previously unstated; item 14 is a change of title. Of the fourteen entries: **nine are corrections** (3–5, 8–13), three (1, 2, 7)
+were previously unstated; item 14 is a change of title. Of the fifteen entries: **ten are corrections** (3–5, 8–13, 15), three (1, 2, 7)
 were already right in the repository and appear only because the posted file
 predates them, one is the disclosure and one the retitle.
 
-Those nine entries cover **ten distinct errors** — item 8 carries two, the
+Those ten entries cover **eleven distinct errors** — item 8 carries two, the
 doubled fills count in the caption and the six inflation factors below it. The
 audit counts errors, this log counts edits; both numbers are right and they are
 not the same number.
 
-**Five of the nine corrections are one bug** — items 3, 8, 10, 12 and 13, all the
+**Five of the ten corrections are one bug** — items 3, 8, 10, 12 and 13, all the
 2026-07-27 double count surviving in places the original fix did not reach: a
 table row, a whole table's factors, a cross-sample comparison, a figure caption,
 and a fill count repeated in three locations. Items 1 and 2 are the same bug but
-were already fixed in the repository, so seven of the fourteen entries trace to
-it in total. The fix corrected the abstract, the contributions and the ratio
+were already fixed in the repository, so seven of the fifteen entries trace to
+it in total. Item 15 is a count error of a different kind: it read a
+denominator row as a reconstruction rule. The fix corrected the abstract, the contributions and the ratio
 display, and stopped there.
 
 (Counted from the table above, not estimated. An earlier draft of this line said

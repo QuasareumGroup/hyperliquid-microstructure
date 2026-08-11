@@ -273,7 +273,7 @@ are thinner and separately parameterised, so we report them separately throughou
 
 The natural unit is the \emph{episode}: one account's forced close of one position. The archive
 does not label episodes, so they must be reconstructed, and the reconstruction rule is a
-researcher degree of freedom. We therefore do not defend a single rule. We count under six, and
+researcher degree of freedom. We therefore do not defend a single rule. We count under five, and
 report the spread.
 
 \begin{table}[htbp]
@@ -296,8 +296,9 @@ episode, 60\,s gap & 6{,}533 & 1.88$\times$ \\
 \end{table}
 
 Grouping by transaction, by a one-second gap, or by the whole hour lands within 2.7\% of the
-same answer (Table~\ref{tab:units}); the six units span 1.87$\times$ to 1.92$\times$, an
-amplitude of 2.7\% of the lowest. Tranching happens \emph{inside} a transaction, not across
+same answer (Table~\ref{tab:units}); the five reconstruction rules span 1.87$\times$ to
+1.92$\times$, an amplitude of 2.7\% of the lowest (the table's sixth row is the
+fill-count denominator, at 1.00$\times$ by construction). Tranching happens \emph{inside} a transaction, not across
 transactions separated in time, so the choice of rule is not doing the work. We adopt
 (account, transaction) on the twelve-hour sample, where transaction hashes are retained. The
 year-scale collection keys episodes by \textbf{(account, instrument, 5-second gap)}---hashes
