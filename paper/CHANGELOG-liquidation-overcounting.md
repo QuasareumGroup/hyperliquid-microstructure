@@ -94,8 +94,8 @@ display, and stopped there.
 
 (Counted from the table above, not estimated. An earlier draft of this line said
 "nine of the twelve", which matched neither the enumeration beside it nor the
-audit's count of ten errors from six causes — the same failure mode the audit
-documents in itself.)
+audit, which attributes six of its ten errors to this cause — the same failure
+mode the audit documents in itself.)
 
 **Item 10 is the only one that inverts an argument rather than a value.** The
 paper reasoned that the cascade-selected twelve hours moved the count inflation
