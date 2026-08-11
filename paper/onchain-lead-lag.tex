@@ -508,7 +508,15 @@ Every experiment behind this paper is pre-registered in a public repository, in 
 committed before the corresponding run. Predictions that failed are reported as failed, and
 several did: an estimator sign inversion, a claim of volatility invariance now withdrawn, a
 sample-selection concern that measured to zero, and a mechanism attribution retracted when its
-timing signature did not appear. The data files, the decoders and the analysis code are public.
+timing signature did not appear. The decoders, the analysis code and the per-hour
+result files are public, and the headline reproduces from them: the pooled median of
+575\,ms, the 25\,ms OKX--Binance control, the factor of 23 and the zero-reversal
+count all recompute exactly from the committed per-hour tables, as do the ETH, HYPE
+and SOL medians (550, 550 and 650\,ms), the 191 BTC hours, and the 607\,ms BTC mean.
+BTC's per-hour table is \texttt{exp021\_hours.csv} rather than an
+\texttt{exp023\_BTC.csv}, because EXP-023 reused the completeness re-derivation from
+EXP-021 instead of repeating it; a reader looking for a fourth file by symbol will
+not find one, and that is the reason.
 
 \section*{Declarations}
 
