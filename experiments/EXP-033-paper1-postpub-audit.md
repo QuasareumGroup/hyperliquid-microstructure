@@ -212,9 +212,103 @@ Every figure above was recomputed from `exp024_episodes.csv.gz` in this session,
 never copied from the paper. LaTeX integrity re-checked: `\cite`/`\bibitem`
 parity, braces balanced, no `\ref` without `\label`, no bare `%`.
 
-### What this cannot settle, restated after the fact
+### Second pass, 2026-08-11 15:30 — the two unverified rows, and six more errors
 
-The day-resampled CI (#4) and the 2% rule-agreement bound (#13) were **not**
-recomputed — they need `exp024_ci.py` and the twelve-hour sample respectively.
-They are the two published figures this audit does not vouch for, and the
-revision does not touch them.
+The first pass left #4 and #13 unverified and said so. Verifying them found more
+than they were about, so this section supersedes the "cannot settle" caveat.
+
+**#4 — the day-resampled CI reproduces exactly.** `exp024_ci.py` runs unchanged:
+**[2.72, 3.00], SD 0.069**, with the four hour-strata at 2.85 / 3.01 / 2.68 /
+3.06. Also reproduced: all four compression factors (**1.00 / 1.63 / 2.29 /
+5.01**) with their intervals, and the notional reconciliation between the episode
+and fill files to **0.0000%**.
+
+**#13 — the 2% bound is wrong; the real figure is 2.7%.** Computed on the six
+reconstruction rules against the adopted `(account, transaction)` unit: 1 s gap
+**+2.65%**, 5 s gap **+2.09%**, 60 s gap +1.89%, hour +0.83%. The paper claimed
+"within 2%" twice. Corrected to **2.1%** where it refers to the 5 s gap
+specifically and **2.7%** where it refers to the envelope. The *direction* claim
+— that the gap rule makes the reported factor conservative — is **true**: it
+yields more episodes, hence a lower ratio.
+
+**Six further errors, all the same un-halved double count as (a):**
+
+| # | where | printed | correct |
+|---|---|---|---|
+| e | `tab:units` caption + fills row | 24,566 fills | **12,283** |
+| f | `tab:units`, all six inflation factors | 1.0 / 3.8 / 3.7 / 3.8 / 3.8 / 3.8× | **1.00 / 1.92 / 1.87 / 1.88 / 1.88 / 1.90×** |
+| g | §compression, cross-sample comparison | "same direction … 3.8× on the selected hours"; "year-scale figures are larger at p50, p90 and p99"; "at p99.9 the two are indistinguishable" | **the count moved the opposite way (1.92× vs 2.86×) and the year-scale compression is LOWER at all four quantiles, with every interval excluding the twelve-hour value** |
+| h | §limits, cluster bootstrap | widens p50/p90 by 24–45%, tail unchanged | **widens 29% / 18%, and *narrows* the tail (12% / 36%)** |
+| i | Fig. 1(b) caption | "a typical liquidation is two fills" | **one fill**, max 2,388 |
+| j | §two-passes, `tab:compression` caption, data availability | 2,010,314 fills (×3) | **1,005,157** |
+
+**(g) is the most serious of the six** because it inverts an argument rather than
+a value, and it took two passes to get right. The original text claimed the
+cascade hours moved both statistics the same way. A first correction fixed the
+count figure but kept the paragraph's other two claims and asserted "three of the
+four" compression factors were overstated — **which contradicted the sentence
+immediately above it and was not measured.** Computed properly:
+
+| quantile | twelve-hour | year-scale | 95% interval | year lower? | interval excludes 12 h? |
+|---|---|---|---|---|---|
+| p50 | 1.6× | 1.00× | [0.99, 1.01] | yes | yes |
+| p90 | 2.1× | 1.63× | [1.60, 1.66] | yes | yes |
+| p99 | 3.4× | 2.29× | [2.21, 2.39] | yes | yes |
+| p99.9 | 10.9× | 5.01× | [4.62, 5.62] | yes | yes |
+
+**Four of four, not three**, and p99.9 is not "indistinguishable" — 10.9 sits far
+outside [4.62, 5.62]. So the paragraph heading was wrong too: the cascade sample
+**overstated** compression (all four factors) while **understating** the count
+(1.92× vs 2.86×). The two biases have opposite signs. The rewritten paragraph
+states both directions, names the interval that excludes the old p99.9 value, and
+explains the mechanism: the count factor is a mean over episodes and is pulled
+down by the bulk of single-fill liquidations any twelve hours contain, while the
+compression factors are quantile ratios that cascade hours load directly. A
+sample chosen for cascades is unrepresentative in both directions at once.
+
+**Method note on my own error here.** I corrected one number in that paragraph
+and left its two dependent clauses standing, then wrote "three of the four" by
+carrying over the shape of the sentence I was replacing rather than counting. It
+is guardrail (2) — a count is computed, never inferred from the phrasing of what
+you are fixing — and guardrail (4), the two halves of a paragraph must agree.
+A single-value fix inside an argumentative sentence needs the whole argument
+re-derived, not the value swapped.
+
+**(j) is the most ironic.** The paragraph that *explains the double count* —
+"keeping both doubles every fill count and every notional exactly" — cited the
+doubled figure three times, including in the caption of the very table whose
+factors it invalidates and in the data-availability statement describing a file
+that has 1,005,157 rows.
+
+### Exhaustive sweep, so there is no eleventh
+
+Rather than wait for another error, every number in the body was extracted
+mechanically and checked:
+
+- **20 counts and distribution boundaries** — episodes, fills, the four size-bucket
+  populations, instruments, accounts, both segments, max fills, and the p50/p90/p99/max
+  notional cut-points: **all exact**.
+- **20 derived statistics** — the inflation factor and both sub-ratios, the four
+  bucket means, both medians, Pearson and Spearman, the fill-share of the top
+  percentile and top decile and of the body, total notional, both HIP-3 shares,
+  the daily median and the BTC-excluded ratio: **all exact**.
+- A programmatic search for any remaining number equal to twice a known data
+  quantity returned one true positive (**j**, now fixed) and one coincidence
+  (351,648 = 2 × 175,824, the p0–50 bucket being exactly half the sample).
+
+**Ten errors total, nine of them one bug.** Items (a), (e), (f), (g), (i) and (j)
+are all the 2026-07-27 double count surviving in places the correction did not
+reach; (b) and (c) are abstract/body slips about which quantile is being
+described; (d) and (h) are undisclosed or misstated sensitivities. **No headline
+and no conclusion changes.** The arithmetic that produced 2.86× was right all
+along.
+
+### Compiled and verified in the PDF, not just the source
+
+Tectonic panics in this sandbox on a proxy-configuration read, before it even
+consults its bundle. Working route, now recorded in the handoff: grant read
+access to `~/Library/Caches/Tectonic`, copy the cached bundle directory out,
+generate the `SHA256SUM` manifest it expects (`shasum -a 256 * > SHA256SUM`), and
+pass it with `-b`. The 14-page PDF was then rebuilt and **all fifteen corrected
+strings were verified inside the extracted PDF text**, alongside confirmation
+that `5.72`, `24,566`, `2,010,314`, `two fills` and `no bias at all` are gone.

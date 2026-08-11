@@ -47,23 +47,52 @@ under review is a copy.** Recorded as such in the estate's method notes.
 | 5 | "outside the top decile there is no bias at all" → the **median** outside the top decile is one fill, but the **mean is 1.49** and that block carries **46.8%** of all fills | §count |
 | 6 | **New paragraph, "What the pooled ratio is weighted by"**: median of the 365 daily ratios is **2.59** vs 2.86 pooled; dropping the largest of 151,775 accounts moves the factor by **0.03** (no account exceeds 1.3% of fills); excluding **BTC** (23.1% of all fills) **raises** it to **3.17** | §count, Uncertainty |
 | 7 | Citation to Zhivkov et al. corrected — author initials and journal (*IJFS* 14(5):103) | references |
+| 8 | Table 1 (reconstruction units): caption and fills row **24,566 → 12,283**; all six inflation factors **1.0/3.8/3.7/3.8/3.8/3.8× → 1.00/1.92/1.87/1.88/1.88/1.90×** | §unit |
+| 9 | Rule-agreement bound **"within 2%" → 2.1%** (5 s gap vs transaction unit) and **2.7%** (envelope over all six units), with the span 1.87–1.92× stated | §unit |
+| 10 | Cross-sample comparison, rewritten: the count inflation on the cascade-selected hours is **1.92×, not 3.8×**, and the year-scale compression is **lower at all four quantiles** (not "larger at p50, p90 and p99"), with every bootstrap interval excluding the twelve-hour value — including p99.9, where 10.9× lies outside [4.62, 5.62] rather than being "indistinguishable". Those hours therefore **overstated compression and understated the count**: two biases of opposite sign, where the previous text asserted one | §compression |
+| 11 | Cluster-bootstrap sensitivity: **"widens p50/p90 by 24–45% and leaves the tail unchanged" → widens by 29% and 18%, and *narrows* the tail (p99 12%, p99.9 36%)**, with the narrowing named as an artefact of cluster count | §limitations |
+| 12 | Figure 1(b) caption: **"a typical liquidation is two fills" → one fill**, maximum 2,388 | Fig. 1 |
+| 13 | Second-pass fill count **2,010,314 → 1,005,157** in three places: §two-passes, the caption of Table 3, and the data-availability statement (the committed file has 1,005,157 rows) | §count, Table 3, data availability |
 
-**Items 1 and 2 were already correct in the repository from 2026-07-27**; they
-appear here because the *posted* file predates them. **Items 3 to 5 are new
-corrections** found by a post-publication audit
+**Items 1, 2 and 7 were already correct in the repository from 2026-07-27**; they
+appear here because the *posted* file predates them. **Items 3 to 5 and 8 to 13
+are new corrections** found by a post-publication audit
 (`experiments/EXP-033-paper1-postpub-audit.md`, pre-registered and pushed before
 computing). **Item 6 is not a correction** — it discloses two sensitivities that
-move the factor further than its resampling interval does, and were previously
+move the factor further than its resampling interval does and were previously
 unstated.
+
+**Nine of the twelve corrections are one bug.** Items 3, 8, 10, 12 and 13 are all
+the 2026-07-27 double count surviving in places the original fix did not reach: a
+table row, a whole table's factors, a cross-sample comparison, a figure caption,
+and a fill count repeated in three locations. The fix corrected the abstract, the
+contributions and the ratio display, and stopped there.
+
+**Item 10 is the only one that inverts an argument rather than a value.** The
+paper reasoned that the cascade-selected twelve hours moved the count inflation
+and the compression factors "the same direction … for the same reason". Neither
+half of that survives measurement: the year-scale compression is **lower at all
+four quantiles** with every interval excluding the twelve-hour value, so those
+hours *overstated* compression, while the corrected 1.92× means they
+*understated* the count. The two biases have opposite signs. The rewritten
+paragraph states both, and explains why the statistics need not move together:
+the count factor is a mean over episodes, pulled down by the bulk of single-fill
+liquidations any twelve hours contain; the compression factors are quantile
+ratios, which cascade hours load directly.
 
 ### What did *not* change
 
-No conclusion is withdrawn. The direction of the bias, its concentration in the
-largest episodes, the compression result, the negative result on naming the tail
-family, and the finding that the literature's documented bias runs the opposite
-way all stand as posted. Item 3 alters one row of one table, not any headline.
-The day-resampled interval (item 1) and the 2% reconstruction-rule agreement
-bound are unchanged and were not re-derived in the audit.
+**No headline and no conclusion is withdrawn.** The direction of the bias, its
+concentration in the largest episodes, the compression result, the negative
+result on naming the tail family, and the finding that the literature's
+documented bias runs the opposite way all stand as posted in version 1's
+*intent* — and are now printed with the figures that support them.
+
+An exhaustive re-derivation confirms the arithmetic was sound: **20 counts and
+distribution boundaries and 20 derived statistics reproduce exactly** from the
+committed data files, including the day-resampled interval [2.72, 3.00] (SD
+0.069), all four compression factors, and both correlations. What failed was
+never the computation — it was the propagation of a known fix.
 
 ### How item 3 was found
 

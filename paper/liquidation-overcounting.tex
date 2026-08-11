@@ -252,7 +252,7 @@ collection reproduces it faithfully.
 \paragraph{Two passes.} The counting results below come from that collection, which reduced to
 episodes. Measuring compression needs the individual fill notionals, which it did not retain, so
 the same hours were collected a second time keeping them. The second pass returned 351{,}648
-episodes and 2{,}010{,}314 fills---\textbf{+0.031\% episodes, +0.014\% fills}, most likely
+episodes and 1{,}005{,}157 fills---\textbf{+0.031\% episodes, +0.014\% fills}, most likely
 late-arriving blocks written after the first pass read those hours---and reproduces every count
 statistic reported in Section~\ref{sec:count} at the precision quoted in this paper: the
 inflation factor, the median and mean fills per episode in the top percentile, the share of
@@ -279,28 +279,29 @@ report the spread.
 \begin{table}[htbp]
 \centering
 \caption{Count inflation is insensitive to the reconstruction rule. Twelve-hour sample,
-24{,}566 fills.}
+12{,}283 fills.}
 \label{tab:units}
 \begin{tabular}{lrr}
 \toprule
 unit & count & inflation \\
 \midrule
-fills & 24{,}566 & 1.0$\times$ \\
-(account, transaction) & 6{,}412 & 3.8$\times$ \\
-episode, 1\,s gap & 6{,}582 & 3.7$\times$ \\
-episode, 5\,s gap & 6{,}546 & 3.8$\times$ \\
-episode, 60\,s gap & 6{,}533 & 3.8$\times$ \\
-(account, instrument, hour) & 6{,}465 & 3.8$\times$ \\
+fills & 12{,}283 & 1.00$\times$ \\
+(account, transaction) & 6{,}412 & 1.92$\times$ \\
+episode, 1\,s gap & 6{,}582 & 1.87$\times$ \\
+episode, 5\,s gap & 6{,}546 & 1.88$\times$ \\
+episode, 60\,s gap & 6{,}533 & 1.88$\times$ \\
+(account, instrument, hour) & 6{,}465 & 1.90$\times$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Grouping by transaction, by a one-second gap, or by the whole hour lands within 2\% of the same
-answer (Table~\ref{tab:units}). Tranching happens \emph{inside} a transaction, not across
+Grouping by transaction, by a one-second gap, or by the whole hour lands within 2.7\% of the
+same answer (Table~\ref{tab:units}); the six units span 1.87$\times$ to 1.92$\times$, an
+amplitude of 2.7\% of the lowest. Tranching happens \emph{inside} a transaction, not across
 transactions separated in time, so the choice of rule is not doing the work. We adopt
 (account, transaction) on the twelve-hour sample, where transaction hashes are retained. The
 year-scale collection keys episodes by \textbf{(account, instrument, 5-second gap)}---hashes
-are not kept at that scale---which Table~\ref{tab:units} bounds within 2\% of the transaction
+are not kept at that scale---which Table~\ref{tab:units} bounds within 2.1\% of the transaction
 unit, in the direction that makes the reported factor conservative.
 
 One caution earned in the course of this work: a transaction hash is not a liquidation. A single
@@ -375,8 +376,8 @@ instrument mix should expect a different factor, in that direction.
 notionals against that of the fills they decompose into. The curves separate progressively:
 the gap is the compression measured in Table~\ref{tab:compression}, and it widens into the tail
 rather than shifting the distribution uniformly. \textbf{(b)} Median fills per episode against
-episode size, in log-spaced bins of at least 30 episodes. A typical liquidation is two fills; the
-largest are hundreds. This is why the count inflation of Table~\ref{tab:size} cannot be applied
+episode size, in log-spaced bins of at least 30 episodes. A typical liquidation is one fill; the
+largest are hundreds, up to 2{,}388. This is why the count inflation of Table~\ref{tab:size} cannot be applied
 as a scalar correction.}
 \label{fig:both}
 \end{figure}
@@ -481,7 +482,7 @@ appears as several smaller records.
 
 \begin{table}[htbp]
 \centering
-\caption{Fill-counting compresses the size distribution. All 2{,}010{,}314 fills of the one-year
+\caption{Fill-counting compresses the size distribution. All 1{,}005{,}157 fills of the one-year
 sample; 95\% intervals from 20{,}000 bootstrap draws.}
 \label{tab:compression}
 \begin{tabular}{lrrrr}
@@ -505,14 +506,23 @@ At the median the two distributions coincide: a factor of \textbf{1.00}, interva
 [0.99, 1.01]---the fill record is undistorted for the typical liquidation, measured rather than
 assumed.
 
-\paragraph{The cascade-selected sample understated this.} An earlier version of this measurement
-used the twelve-hour sample described in Section~\ref{sec:unit}, two of whose hours had been
-chosen for containing cascades. It reported 1.6$\times$, 2.1$\times$, 3.4$\times$ and
-10.9$\times$ at the same four quantiles. The year-scale figures are larger at p50, p90 and p99,
-with the bootstrap interval excluding the old value at each; at p99.9 the two are
-indistinguishable. This is the same direction the count inflation moved---3.8$\times$ on the
-selected hours against 2.86$\times$ on the year---and for the same reason: compression is
-produced by tranching.
+\paragraph{The cascade-selected sample overstated this, and understated the count.} An earlier
+version of this measurement used the twelve-hour sample described in
+Section~\ref{sec:unit}, two of whose hours had been chosen for containing cascades. It reported
+1.6$\times$, 2.1$\times$, 3.4$\times$ and 10.9$\times$ at the same four quantiles. The
+year-scale figures are \emph{lower at all four}, and the bootstrap interval excludes the
+twelve-hour value at each---including p99.9, where 10.9$\times$ sits well outside
+[4.62, 5.62]. Cascade hours therefore inflate measured compression, which is what selecting on
+cascades should do.
+
+The count inflation moved the \emph{opposite} way on the same two samples: 1.92$\times$ on the
+selected hours against 2.86$\times$ on the year. The two biases have opposite signs, and that
+is worth stating rather than smoothing over. Both quantities are produced by tranching, but
+they are not the same statistic: the count factor is a mean over episodes, so it is pulled down
+by the many single-fill liquidations that twelve hours of any kind contain in bulk, while the
+compression factors are ratios of quantiles, which cascade hours load directly. A sample chosen
+for cascades is unrepresentative in both directions at once, which is why the year-scale
+collection replaced it rather than being calibrated against it.
 
 \paragraph{The segments differ, and they cross over.} Majors and HIP-3 do not compress alike.
 Taking the ratio of their factors, majors compress more in the body---1.30 at p90, 95\% CI
@@ -691,9 +701,11 @@ name would have been the threshold's.
       \emph{against} rejection---so the rejection at $p = 0.010$ holds a fortiori.
 \item \textbf{The compression intervals draw the episode and fill sides independently}, though
       fills compose episodes. A cluster bootstrap on the twelve-hour sample, where membership
-      is versioned, widens the p50 and p90 intervals by 24--45\% and leaves the tail
-      approximately unchanged; no comparison in Table~\ref{tab:compression} is decided by
-      margins that small (code: \texttt{experiments/exp024\_ci.py}).
+      is versioned, widens the p50 and p90 intervals by 29\% and 18\% respectively and
+      \emph{narrows} the tail (p99 by 12\%, p99.9 by 36\%)---the narrowing an artefact of how
+      few independent clusters carry the tail, not evidence of greater precision there. No
+      comparison in Table~\ref{tab:compression} is decided by margins that small (code:
+      \texttt{experiments/exp024\_ci.py}).
 \item \textbf{Four candidate families.} A fifth---generalised Pareto, log-gamma---might describe
       the band where none of ours does. None was tried.
 \item \textbf{Our novelty claim is bounded by a search, not by a proof.} We surveyed the
@@ -746,7 +758,7 @@ allowance.
 \url{https://github.com/QuasareumGroup/hyperliquid-microstructure} under
 \texttt{experiments/data/}, licensed CC BY 4.0. The per-fill notionals underlying
 Section~\ref{sec:compression} are published as \texttt{exp024\_fill\_notionals.csv.gz}
-(2{,}010{,}314 records), the matching episode file as \texttt{exp024\_episodes.csv.gz}
+(1{,}005{,}157 records), the matching episode file as \texttt{exp024\_episodes.csv.gz}
 (351{,}648 records), and the interval code as \texttt{exp024\_ci.py}. The full joinable per-fill file is 119\,MB and is not committed; it
 regenerates from the source archive with a single documented command. The source archive is
 published by Hyperliquid and is not ours to redistribute.
