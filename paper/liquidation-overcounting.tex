@@ -44,7 +44,10 @@ episodes inflates the event count by a factor of \textbf{2.86} (day-resampled 95
 [2.72, 3.00]). The inflation is not a constant, and it is not a multiplier: below the 90th
 percentile a liquidation is a \emph{single fill} and is counted exactly right, while in the top
 percentile the median is \textbf{36 fills}. The bias is therefore not spread across the
-distribution---it \emph{is} the top decile, which generates 23.1\% of all fills. We also characterise the episode-size distribution and report a negative
+distribution---it is concentrated in the top decile, which generates 53.2\% of all fills, and
+in the top percentile alone, which generates 23.1\%. The factor is also cascade-weighted: the
+median of the 365 daily ratios is 2.59 against the pooled 2.86, and removing BTC---23.1\% of
+all fills---\emph{raises} it to 3.17, because the remaining instruments fragment more. We also characterise the episode-size distribution and report a negative
 result: the tail is unambiguously heavy---an exponential is rejected decisively---and it is not a power law, but
 it \emph{cannot be named} beyond that. Lognormal and Weibull specifications both dominate a
 Pareto fit at every estimable threshold across nearly three orders of magnitude of cut-off, yet
@@ -325,6 +328,20 @@ UTC to 3.06 at 20:00 UTC (code: \texttt{experiments/exp024\_ci.py}). The third s
 figure is therefore not meaningful, and a full-census factor could plausibly differ by a few
 tenths in either direction (Section~\ref{sec:limits}).
 
+\paragraph{What the pooled ratio is weighted by.} Two sensitivities move the
+factor further than its resampling interval does, so both belong here rather
+than in an appendix. First, pooling weights cascade days: the \emph{median} of
+the 365 daily ratios is \textbf{2.59} against 2.86 pooled, because the days on
+which fragmentation is worst are also the days carrying the most fills. The
+pooled figure answers ``how wrong is a year's fill count''; the daily median
+answers ``how wrong is a typical day''. Second, the factor is not carried by any
+single account---dropping the largest contributor among the 151{,}775 moves it
+by 0.03, and no account supplies more than 1.3\% of fills---but it \emph{is}
+sensitive to instrument mix: BTC alone supplies 23.1\% of all fills, and
+excluding it \textbf{raises} the ratio to \textbf{3.17}, because the remaining
+instruments fragment more per episode than BTC does. A venue with a different
+instrument mix should expect a different factor, in that direction.
+
 \begin{figure}[htbp]
 \centering
 \begin{tikzpicture}
@@ -378,7 +395,7 @@ size bucket & episodes & median fills & mean fills \\
 \midrule
 p0--50 \ (\$0 -- \$558) & 175{,}824 & \textbf{1} & 1.10 \\
 p50--90 \ (\$558 -- \$19{,}644) & 140{,}659 & \textbf{1} & 1.97 \\
-p90--99 \ (\$39{,}307 -- \$549{,}060) & 31{,}638 & 8 & 19.11 \\
+p90--99 \ (\$19{,}644 -- \$274{,}461) & 31{,}648 & 4 & 9.55 \\
 \textbf{p99--100} \ (\$274{,}461 -- \$97{,}057{,}547) & \textbf{3{,}517} & \textbf{36} & \textbf{66.13} \\
 \bottomrule
 \end{tabular}
@@ -388,10 +405,12 @@ The Pearson correlation between log notional and log fills per episode is $+0.54
 (Spearman rank correlation $+0.468$). A typical
 liquidation below the 90th percentile is a \emph{single} fill and is counted exactly right;
 the largest are a median of 36 and a mean of 66, with a maximum of 2{,}388. The bias is not a
-multiplier applied unevenly---outside the top decile there is no bias at all.
+multiplier applied unevenly: outside the top decile the \emph{median} liquidation is one fill
+and is counted exactly right, but the mean there is 1.49, so a residual inflation survives in
+the body of the distribution---and that body still carries 46.8\% of all fills.
 
 The consequence is stated most sharply as a share: \textbf{the top 1\% of episodes generate
-23.1\% of all fills}. A dataset of fills is therefore not a dataset of liquidations with a
+23.1\% of all fills}, and the top decile generates \textbf{53.2\%}. A dataset of fills is therefore not a dataset of liquidations with a
 scaling factor---it is a dataset in which the largest events have been replicated most.
 
 \subsection{Does the 30-second cooldown split episodes?}

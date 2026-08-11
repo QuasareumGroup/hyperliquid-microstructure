@@ -1,0 +1,82 @@
+# Revision log — *Counting Fills Misrepresents Liquidations*
+
+SSRN 7189219 · DOI 10.2139/ssrn.7189219 · Thomas Erhel / Quasareum
+
+This file is the public record of what changed between posted versions and why.
+It exists because the paper's own claim is that reconstruction choices should be
+priced rather than hidden, and that applies to its own corrections.
+
+---
+
+## Version 2 — prepared 2026-08-11 (not yet filed)
+
+**Reason for revision: version 1 as posted on SSRN carries a superseded headline.**
+
+The version approved on 2026-08-06 reports the count-inflation factor as
+**5.72×**, from 351,540 episodes and 2,010,042 fills. That figure was withdrawn
+on **2026-07-27**, before submission, and the submitted file was the pre-withdrawal
+draft. The correct figure is **2.86×**, from **351,648 episodes and 1,005,157
+fills**.
+
+**Why 5.72 was wrong.** A liquidation trade appears **twice** in the Hyperliquid
+node-fills archive — once for the liquidated account and once for the
+counterparty — and *both* records carry `liquidation.liquidatedUser`. The
+collector read both, so every fill was counted twice while episodes were counted
+once. The ratio of the two figures is 2.0003. Verified on 38 hours spread across
+the year: the doubling factor was 2.0000 at both its minimum and maximum. Both
+collectors were fixed and both samples re-collected from source
+(repository commit `0fa6ab3`).
+
+**How the stale file reached publication, stated plainly.** The correction commit
+of 2026-07-27 recorded that "the SSRN submission is still under review", so the
+intent was to replace the file under review. That replacement was never filed.
+The paper was approved on 2026-08-06 from the original upload, and the discrepancy
+went unnoticed for five days because the repository — the thing that gets checked
+— had been correct since 2026-07-27. **The lesson is procedural, not analytical:
+a correction is not applied until it is applied to every copy, and a submission
+under review is a copy.** Recorded as such in the estate's method notes.
+
+### Changes in version 2
+
+| # | change | where |
+|---|---|---|
+| 1 | Headline factor **5.72× → 2.86×**; sample **2,010,042 → 1,005,157 fills**, **351,540 → 351,648 episodes**; CI **[5.47, 5.99] → [2.72, 3.00]** | abstract, contributions, §count |
+| 2 | Top-percentile median fills **72 → 36**; compression factors **4.58× → 2.29×** (p99) and **10.0× → 5.01×** (p99.9) | abstract, contributions, §compression |
+| 3 | Table 2 (size buckets), row **p90–99**: boundaries \$39,307–\$549,060 → **\$19,644–\$274,461**; episodes 31,638 → **31,648**; median 8 → **4**; mean 19.11 → **9.55** | §count |
+| 4 | Abstract: "it *is* the top decile, which generates 23.1% of all fills" → **the top decile generates 53.2%, the top percentile 23.1%** | abstract |
+| 5 | "outside the top decile there is no bias at all" → the **median** outside the top decile is one fill, but the **mean is 1.49** and that block carries **46.8%** of all fills | §count |
+| 6 | **New paragraph, "What the pooled ratio is weighted by"**: median of the 365 daily ratios is **2.59** vs 2.86 pooled; dropping the largest of 151,775 accounts moves the factor by **0.03** (no account exceeds 1.3% of fills); excluding **BTC** (23.1% of all fills) **raises** it to **3.17** | §count, Uncertainty |
+| 7 | Citation to Zhivkov et al. corrected — author initials and journal (*IJFS* 14(5):103) | references |
+
+**Items 1 and 2 were already correct in the repository from 2026-07-27**; they
+appear here because the *posted* file predates them. **Items 3 to 5 are new
+corrections** found by a post-publication audit
+(`experiments/EXP-033-paper1-postpub-audit.md`, pre-registered and pushed before
+computing). **Item 6 is not a correction** — it discloses two sensitivities that
+move the factor further than its resampling interval does, and were previously
+unstated.
+
+### What did *not* change
+
+No conclusion is withdrawn. The direction of the bias, its concentration in the
+largest episodes, the compression result, the negative result on naming the tail
+family, and the finding that the literature's documented bias runs the opposite
+way all stand as posted. Item 3 alters one row of one table, not any headline.
+The day-resampled interval (item 1) and the 2% reconstruction-rule agreement
+bound are unchanged and were not re-derived in the audit.
+
+### How item 3 was found
+
+The printed boundaries for p90–99 (\$39,307–\$549,060) **overlapped** those for
+p99–100 (\$274,461–\$97,057,547). A partition cannot overlap, so the row was
+internally inconsistent on its face — visible without recomputing anything. The
+recomputation then showed the median, mean and boundaries were each off by
+exactly the factor 2.000 of the original double count, which had been fixed
+everywhere else in the paper.
+
+---
+
+## Version 1 — posted 2026-08-06
+
+Initial public version. Submitted before the 2026-07-27 correction was applied
+to the submission file; superseded by version 2 above.

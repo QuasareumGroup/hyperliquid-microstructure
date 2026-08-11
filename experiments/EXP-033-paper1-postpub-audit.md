@@ -110,6 +110,111 @@ independent of P1/P4 — if those hold, P6 gets harder, which is why it sits at
 - **Not anything about the 575 ms result** (paper 2), which has its own window
   and its own sealed Test C today.
 
-## 5. Results
+## 5. Results — run 2026-08-11 14:15 CEST
 
-*(empty until run — filled in the same session, immediately below.)*
+Pre-registration pushed at 11:47:28 UTC (GitHub server timestamp on `220d923`),
+before any figure was computed.
+
+### The finding the audit was not looking for: SSRN published the wrong version
+
+**The abstract live on SSRN reports 5.72×, from 351,540 episodes and 2,010,042
+fills.** Those are the pre-correction numbers, superseded on 2026-07-27 by commit
+`0fa6ab3` ("the headline was double-counted — 5.72x was 2.86x"): a liquidation
+trade is recorded twice in the node-fills archive, once per side, and both
+records carry `liquidation.liquidatedUser`. Recomputed from
+`exp024_episodes.csv.gz`: **1,005,157 / 351,648 = 2.8584**. The ratio of the
+published figure to the correct one is **2.0003** — the double count exactly.
+
+Title and single authorship on the SSRN record are correct (verified against the
+`.tex` after HTML-entity and LaTeX-macro normalisation). It is the *content*
+that is the stale version. This was not detectable from the repository, which has
+carried the corrected `.tex` and PDF since 2026-08-03; the submission predates
+the fix.
+
+### The closed list — 11 of 13 reproduce exactly
+
+| # | quantity | published | recomputed | verdict |
+|---|---|---|---|---|
+| 1 | episodes | 351,648 | 351,648 | ✅ exact |
+| 2 | fills | 1,005,157 | 1,005,157 | ✅ exact |
+| 3 | inflation factor | 2.86 | 2.8584 | ✅ exact |
+| 5 | majors sub-ratio | 2.89 (289,389/836,151) | 2.8894 (identical counts) | ✅ exact |
+| 6 | HIP-3 sub-ratio | 2.72 (62,259/169,006) | 2.7146 (identical counts) | ✅ exact |
+| 7 | instruments | 380 | 380 | ✅ exact |
+| 8 | accounts | 151,775 | 151,775 | ✅ exact |
+| 9 | notional | \$7.77bn | \$7.7654bn | ✅ exact |
+| 10 | HIP-3 episode share | 17.7% | 17.705% | ✅ exact |
+| 11 | HIP-3 notional share | 9.3% | 9.250% | ✅ exact |
+| 12 | median episode | 1 fill | 1 fill | ✅ exact |
+| 4 | day-resampled CI | [2.72, 3.00] | not recomputed (needs `exp024_ci.py`) | — |
+| 13 | rule-agreement bound | within 2% | not recomputed (twelve-hour sample) | — |
+
+### Four errors in the *current* `.tex` — the version that would have been filed
+
+The correction of 2026-07-27 fixed the abstract, the contributions and the ratio
+display. **It missed one table row and one word.**
+
+**(a) Table `tab:size`, row p90–99, never halved.** Printed
+`(\$39,307 -- \$549,060) & 31,638 & 8 & 19.11`; recomputed
+`(\$19,644 -- \$274,461) & 31,648 & 4 & 9.55`. The median and mean are off by a
+factor of **2.000 exactly** and the boundaries by ~2.00 — the same double count,
+surviving in one row. **The printed boundaries were internally impossible**: p90–99
+ended at \$549,060 while p99–100 began at \$274,461, so the two buckets overlapped.
+A partition cannot do that, and that inconsistency was visible without any data.
+The count 31,638 vs 31,648 is a separate transcription slip of 10 episodes.
+
+**(b) The abstract confused decile with percentile.** It read "it *is* the top
+decile, which generates 23.1% of all fills". 23.1% is the top **percentile**
+(recomputed 23.137%); the top **decile** generates **53.2%**. The body of the
+paper states the percentile figure correctly, so this is an abstract-only slip —
+but the abstract is what gets read.
+
+**(c) "Outside the top decile there is no bias at all" is false.** The p0–90
+block has a *median* of 1 fill, so the sentence is true of the median — but its
+**mean is 1.486**, a residual 49% inflation, and that block carries **46.8% of
+all fills**. Corrected to say median-vs-mean explicitly.
+
+**(d) Two sensitivities exceeded the paper's own CI and were undisclosed.** Not
+errors, but the A027 lesson applied pre-emptively — see below.
+
+### Verdicts
+
+- **P1 (95%) — CONFIRMED.** 351,648 / 1,005,157 / 2.8584, exact.
+- **P2 (85%) — CONFIRMED.** Dropping the largest-contributing account of 151,775
+  moves the ratio by **0.035**, inside the registered 0.05. No account supplies
+  more than **1.25%** of fills. **Paper 1 does not have paper 3's defect**, and
+  that is the question this audit existed to ask.
+- **P3 (60%) — REFUTED, and it is the substantive finding.** Dropping the largest
+  instrument moves the ratio by **+0.311**, six times the registered bound. BTC
+  supplies **23.1% of all fills**, and removing it *raises* the factor to
+  **3.17** — the remaining instruments fragment more per episode. The factor is
+  instrument-mix-dependent in a way the paper did not state.
+- **P4 (75%) — CONFIRMED.** Both sub-ratios reproduce to four figures.
+- **P5 (55%) — CONFIRMED.** The median of the 365 daily ratios is **2.588**
+  against 2.858 pooled (daily range 1.23 to 14.48). The published factor is
+  **cascade-day-weighted**, which is defensible for "how wrong is a year's count"
+  and misleading for "how wrong is a typical day". Now stated.
+- **P6 (registered to fail, 15%) — REFUTED.** All 11 recomputable published
+  figures reproduce within 1%. **The paper's arithmetic is sound; its problem was
+  a stale submission and one un-halved table row.**
+
+### Corrections applied to the `.tex` (commit below)
+
+1. Table `tab:size` p90–99 row → `\$19,644 -- \$274,461 | 31,648 | 4 | 9.55`.
+2. Abstract → decile 53.2%, percentile 23.1%, plus one sentence on
+   cascade-weighting and the BTC sensitivity.
+3. Body → the median/mean distinction outside the top decile, with 46.8%.
+4. §Uncertainty → a new paragraph, **"What the pooled ratio is weighted by"**,
+   giving the daily median (2.59), the account insensitivity (0.03, max 1.3%) and
+   the BTC sensitivity (3.17, raising).
+
+Every figure above was recomputed from `exp024_episodes.csv.gz` in this session,
+never copied from the paper. LaTeX integrity re-checked: `\cite`/`\bibitem`
+parity, braces balanced, no `\ref` without `\label`, no bare `%`.
+
+### What this cannot settle, restated after the fact
+
+The day-resampled CI (#4) and the 2% rule-agreement bound (#13) were **not**
+recomputed — they need `exp024_ci.py` and the twelve-hour sample respectively.
+They are the two published figures this audit does not vouch for, and the
+revision does not touch them.
