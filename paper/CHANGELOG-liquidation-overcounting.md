@@ -8,7 +8,17 @@ priced rather than hidden, and that applies to its own corrections.
 
 ---
 
-## Version 2 — prepared 2026-08-11 (not yet filed)
+## Version 2 — prepared 2026-08-11 (filing status below)
+
+**How to tell whether this version is live**, without opening a browser: query
+`https://api.crossref.org/works/10.2139/ssrn.7189219` and read two fields. The
+title must contain *a reconstruction unit that has not been priced* (version 1
+says *evidence from a complete on-chain derivatives ledger*), and the abstract
+must contain **2.86** rather than **5.72**. Checked 2026-08-11 at 18:00 CEST:
+both still carried the version-1 values, with `deposited 2026-08-11T12:56:03Z`.
+Crossref lags a filing, so a negative check shortly after filing is not
+evidence that the filing failed — but a positive check is proof it succeeded.
+This log records what was verified, not what was assumed.
 
 **Reason for revision: version 1 as posted on SSRN carries a superseded headline.**
 
