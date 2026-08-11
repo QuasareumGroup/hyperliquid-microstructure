@@ -4,7 +4,7 @@ dans la session, jamais recopié du papier.
 
 PDF à uploader :
   /Users/monproweb/hyperliquid-microstructure/paper/liquidation-overcounting.pdf
-  119 342 octets · 14 pages · sha256 4983f9048766ea8d… · commit à venir
+  119 820 octets · 14 pages · sha256 8d1bffdcdd7a7b99… · commit à venir
 
 ════════════════════════════════════════════════════════════════════════
 TITRE — remplacer
@@ -63,16 +63,53 @@ Le reste de l'abstract est inchangé : le résultat négatif sur la queue, le
 renversement lognormale/Weibull, et le biais inverse de la littérature.
 
 ════════════════════════════════════════════════════════════════════════
-MOTS-CLÉS ET JEL — inchangés
+MOTS-CLÉS, JEL, LANGUE — NE RIEN TOUCHER
 ════════════════════════════════════════════════════════════════════════
 
-Ne pas toucher : rien dans les corrections ne les concerne.
+Vérifiés contre le .tex le 2026-08-11, identiques mot pour mot :
+
+  Keywords : forced liquidation; perpetual futures; market microstructure;
+             measurement error; heavy tails; decentralised exchange
+  JEL      : G14, G23, C46, C81
+  Langue   : English
+
+Aucune des dix corrections ne touche à ces champs. Les laisser tels quels.
+
+════════════════════════════════════════════════════════════════════════
+« DATE PAPER WAS WRITTEN » — 27/07/2026 -> 11/08/2026
+════════════════════════════════════════════════════════════════════════
+
+Ce champ décrit LE FICHIER déposé, et ce fichier est la v2. Le laisser au
+27 juillet recrée précisément le défaut qui a causé cette révision : un champ
+qui décrit une version pendant que le fichier en est une autre.
+
+L'antériorité de la v1 ne vit PAS dans ce champ. Elle vit dans trois endroits,
+dont deux hors de votre contrôle et donc inattaquables :
+
+  1. Crossref  created = deposited = 2026-08-06T06:22:24Z — immuable, vérifié
+     par l'API. Ni vous ni SSRN ne pouvez la réécrire. C'est l'horodatage tiers
+     qui fait preuve d'antériorité.
+  2. SSRN « Date posted » = 6 août 2026 — contrôlé par la plateforme. Déposer
+     une révision AJOUTE « Last revised », cela ne remplace pas « posted ».
+  3. La page de titre du PDF porte maintenant les deux :
+       « This version: 11 August 2026 / First version: 27 July 2026 »
+     C'est la seule des trois qui voyage avec le fichier, y compris quand
+     quelqu'un le télécharge et le lit hors de SSRN.
+
+Changer le champ ne perd donc rien et supprime une ambiguïté : sans cela, v1 et
+v2 sont indistinguables par leur page de titre — et une copie qu'on ne peut pas
+comparer est une copie qu'on ne vérifie pas. C'est exactement le mécanisme qui a
+laissé le 5,72× en ligne pendant cinq jours.
+
+La fenêtre d'échantillon (2025-07-27 -> 2026-07-26, 364 jours) est antérieure aux
+deux dates et n'est affectée par aucune des deux. Aucun résultat ne dépend de la
+date de titre : « 27 July » n'apparaissait nulle part ailleurs dans le papier.
 
 ════════════════════════════════════════════════════════════════════════
 ORDRE
 ════════════════════════════════════════════════════════════════════════
 
-1. Uploader le PDF (vérifier 14 pages et 119 342 octets avant validation).
+1. Uploader le PDF (vérifier 14 pages et 119 820 octets avant validation).
 2. Remplacer le titre et l'abstract.
 3. Joindre ou pointer paper/CHANGELOG-liquidation-overcounting.md — 13 entrées
    datées, dont les dix corrections et la divulgation ajoutée.

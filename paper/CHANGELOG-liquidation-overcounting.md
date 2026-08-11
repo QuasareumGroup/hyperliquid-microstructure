@@ -84,11 +84,18 @@ doubled fills count in the caption and the six inflation factors below it. The
 audit counts errors, this log counts edits; both numbers are right and they are
 not the same number.
 
-**Nine of the twelve corrections are one bug.** Items 3, 8, 10, 12 and 13 are all
-the 2026-07-27 double count surviving in places the original fix did not reach: a
+**Five of the nine corrections are one bug** — items 3, 8, 10, 12 and 13, all the
+2026-07-27 double count surviving in places the original fix did not reach: a
 table row, a whole table's factors, a cross-sample comparison, a figure caption,
-and a fill count repeated in three locations. The fix corrected the abstract, the
-contributions and the ratio display, and stopped there.
+and a fill count repeated in three locations. Items 1 and 2 are the same bug but
+were already fixed in the repository, so seven of the fourteen entries trace to
+it in total. The fix corrected the abstract, the contributions and the ratio
+display, and stopped there.
+
+(Counted from the table above, not estimated. An earlier draft of this line said
+"nine of the twelve", which matched neither the enumeration beside it nor the
+audit's count of ten errors from six causes — the same failure mode the audit
+documents in itself.)
 
 **Item 10 is the only one that inverts an argument rather than a value.** The
 paper reasoned that the cascade-selected twelve hours moved the count inflation
