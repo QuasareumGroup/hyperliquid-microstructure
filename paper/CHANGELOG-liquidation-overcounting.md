@@ -20,6 +20,33 @@ Crossref lags a filing, so a negative check shortly after filing is not
 evidence that the filing failed — but a positive check is proof it succeeded.
 This log records what was verified, not what was assumed.
 
+**Re-checked 2026-08-27 at 03:51 CEST — still version 1, and the lag explanation
+has expired.** The indexed title is still *evidence from a complete on-chain
+derivatives ledger*; the abstract still contains **5.72**, **351,540** and
+**2,010,042**, and contains none of **2.86**, **175,770** or **1,005,021**.
+`deposited` is unchanged at `2026-08-11T12:56:03Z`, `indexed` at
+`2026-08-11T15:02:20Z`, `created` at `2026-08-06T06:22:24Z`.
+
+**15 days and 14 hours** have passed since that deposit. At six hours, indexing
+latency was a sufficient explanation; at fifteen days it is not. Two hypotheses
+remain and they are distinguishable:
+
+1. **The revision was never filed** — nothing exists to index.
+2. **It was filed, but SSRN did not re-push metadata to Crossref** — the PDF on
+   the abstract page could be version 2 while the indexed record stays version 1.
+
+The 2026-08-11 12:56 deposit is weak evidence for (2): *something* was pushed
+that day. But what was pushed carried version-1 values, so it does not settle
+which happened. **Distinguishing them requires the SSRN abstract page**, which
+returns 403 to non-browser clients — so this check belongs to Thomas, not to the
+agent, and it takes one minute: open the abstract page and read the headline
+figure and the title.
+
+**Consequence, stated plainly: the announcement pack has been blocked for
+sixteen days on a one-minute check.** Tweet 1/6 says 2.86×; the publicly indexed
+abstract says 5.72×. Posting the pack while that gap exists would contradict the
+public record. The block is correct and stays until a positive check.
+
 **Reason for revision: version 1 as posted on SSRN carries a superseded headline.**
 
 The version approved on 2026-08-06 reports the count-inflation factor as
