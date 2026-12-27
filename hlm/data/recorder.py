@@ -2,27 +2,20 @@
 
 Read-only, no credentials, no risk.
 
-**Scope is deliberately narrow.** `perplog-recorder` (see `~/perplog`) already
-records trades and L2 book 24/7 across HL, Binance, OKX and Bybit into R2, with
-gap sidecars and a cost-tuned write strategy. Duplicating that here would be
-waste, and worse data: cross-venue coverage is what makes liquidation-cascade
-contagion observable at all for track O2.
-
-What `perplog-recorder` does *not* subscribe to is `activeAssetCtx` — so funding,
-premium, impact prices and open interest are captured nowhere. That stream is
-precisely what tracks O1 and O3 need, and it is the only reason this recorder
-exists. Default capture is therefore:
+**Scope is deliberately narrow.** Trades and L2 book across HL, Binance, OKX and
+Bybit came from a separate multi-venue recorder, shut down in December 2026. It
+did not subscribe to `activeAssetCtx`, the stream that carries funding, premium,
+impact prices and open interest. Tracks O1 and O3 need precisely that stream, and
+it is the only reason this recorder exists. Default capture is therefore:
 
   asset_ctx  all assets   funding, premium, OI, impact prices  -> O1, O3
   funding    all assets   settled hourly rates, ground truth   -> O1, O3
 
-Trades and book capture remain available behind `--full` for a standalone run
-with no perplog dependency, but that is not the intended mode.
+Trades and book capture, Hyperliquid only, are available behind `--full`.
 
 Historical depth comes from S3 rather than from waiting: `market_data/…/l2Book`
 and `asset_ctxs` are documented, and `misc_events_by_block` carries historical
-funding events. `perplog/rust/crates/archive` already implements the SigV4
-signing and lz4 decoding for those.
+funding events.
 
 Usage:
     python -m hlm.data.recorder --status
@@ -80,9 +73,8 @@ class RecorderConfig:
 
     #: Assets tracked for funding/OI context. Empty means "every listed perp".
     ctx_coins: list[str] = field(default_factory=list)
-    #: Capture trades and book too. Off by default: perplog-recorder already
-    #: covers both, multi-venue, and duplicating it costs ~55 MB/day for a
-    #: strictly worse dataset.
+    #: Capture trades and book too. Off by default: it costs
+    #: ~55 MB/day and covers Hyperliquid alone.
     full_capture: bool = False
     #: Assets whose public trades are recorded, ranked by 24h notional.
     #: Only used when `full_capture` is set.
@@ -434,7 +426,7 @@ class Recorder:
         else:
             logger.info(
                 "recording funding/context for %d assets over %d connection(s) -> %s "
-                "(trades and book left to perplog-recorder; --full to include them)",
+                "(trades and book off; --full to include them)",
                 len(ctx_coins),
                 len(chunks),
                 self.config.root,
@@ -510,7 +502,7 @@ def main() -> None:
     parser.add_argument(
         "--full",
         action="store_true",
-        help="also capture trades and book (perplog-recorder covers both already)",
+        help="also capture trades and book, Hyperliquid only",
     )
     parser.add_argument("--trade-coins", type=int, default=20, help="assets with trade capture")
     parser.add_argument(

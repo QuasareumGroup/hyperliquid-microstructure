@@ -114,10 +114,10 @@ are.
 | | what it does |
 |---|---|
 | `hlm/data/archive.py` | streams the S3 `asset_ctxs` archive — whole perp universe, **minute grain, back to 2023-05-20** — and folds it to hourly Parquet. 8.7 GB compressed becomes 344 MB; nothing lands on disk raw. |
-| `hlm/data/recorder.py` | live capture of `activeAssetCtx` only — funding, premium, impact prices, open interest. Deliberately narrow: `perplog-recorder` already covers trades and books multi-venue, and duplicating it would be worse data. |
+| `hlm/data/recorder.py` | live capture of `activeAssetCtx` only — funding, premium, impact prices, open interest. Deliberately narrow: trades and books came from a separate multi-venue recorder, shut down in December 2026; `--full` captures Hyperliquid's own. |
 | `hlm/data/hl_client.py` | `POST /info` with real weight accounting (`l2Book` costs 2, most info requests 20, paginated endpoints bill per item returned). |
 | `hlm/analysis/leadlag.py` | Hayashi-Yoshida lead-lag for asynchronously observed prices. No grid, τ in milliseconds, validated to zero error. |
-| `tools/pfr-dump` | decodes perplog's `.pfr` tape to CSV — see [`tools/README.md`](tools/README.md). |
+| `tools/pfr-dump` | decodes the `.pfr` trade tape to CSV — see [`tools/README.md`](tools/README.md). |
 
 `hlm/{problems,solvers,montecarlo,bench,strategy}/` are **empty placeholders** for the direction
 below. They contain nothing yet, and the README says so rather than implying otherwise.
@@ -165,15 +165,16 @@ Addresses are public on-chain, so this is not confidentiality — it avoids publ
 derived ids. The hash is unsalted and deterministic, so a known address can still be tested for
 membership: **do not call these datasets anonymised.**
 
-## Relationship to perplog
+## Where the multi-venue tape came from
 
-[`perplog`](https://perplog.com) operates the market-data infrastructure this research consumes:
-`perplog-recorder` (Rust, 24/7, multi-venue tape → R2), `crates/archive` (SigV4 + lz4 for the HL
-S3 archive), and `crates/backtest`, whose validation discipline — precommitted baselines,
-fail-closed evidence, no selectively complete subsets — this repo mirrors rather than reinvents.
+The lead-lag experiments read a trade tape of Hyperliquid, Binance and OKX recorded by market-data
+infrastructure the author operated under the name PerpLog. **That service closed in December 2026
+and its public tape API is gone**, so the scripts that fetch from it (`exp009`, and those that reuse
+its fetch step) no longer run as written. The hours those experiments used, 18 to 26 July 2026 for
+BTC, ETH, SOL and HYPE, were copied before the shutdown. Dated experiment notes keep the name they
+were written with.
 
-Multi-venue coverage is not a convenience: liquidation cascades propagate across venues, so an
-HL-only capture would be strictly worse.
+The liquidation work does not depend on it: it reads Hyperliquid's public S3 archive.
 
 ## Direction: quantum and quantum-inspired methods
 
