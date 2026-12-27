@@ -30,6 +30,8 @@ import duckdb
 import numpy as np
 
 INFO = "https://api.hyperliquid.xyz/info"
+#: Closed in December 2026: this script no longer fetches. See README, "Where the
+#: multi-venue tape came from".
 TAPE = "https://perplog.com/api/flow/tape"
 VENUES = ("hl", "binance", "okx")
 PAIRS = (("hl", "binance"), ("okx", "binance"))
