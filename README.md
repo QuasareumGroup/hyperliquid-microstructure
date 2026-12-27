@@ -169,8 +169,8 @@ membership: **do not call these datasets anonymised.**
 
 The lead-lag experiments read a trade tape of Hyperliquid, Binance and OKX recorded by market-data
 infrastructure the author operated under the name PerpLog. **That service closed in December 2026
-and its public tape API is gone**, so the scripts that fetch from it (`exp009`, and those that reuse
-its fetch step) no longer run as written. The hours those experiments used, 18 to 26 July 2026 for
+and its public tape API is gone**, so the scripts that read it (`exp009`, those that reuse its fetch
+step, and `exp031`) no longer run as written. The hours those experiments used, 18 to 26 July 2026 for
 BTC, ETH, SOL and HYPE, were copied before the shutdown. Dated experiment notes keep the name they
 were written with.
 
